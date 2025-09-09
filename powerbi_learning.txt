@@ -1,0 +1,63 @@
+Power bi learning 
+Day 1: Download and UI Walkthrough (importing the excel and building visuals of the data) 
+step: importing apocolypse food prep from excel 
+	click on transform data then we can see different ribbions like tansform  view tools and others before loading the data to power bi
+	in the right side there is applied steps whic is very imp the changes applied in the data are documented in the applied steps
+	after making some changes close and apply the data to power bi
+	in the right side u can choose the option to view the report data and others
+	then build visuals according to your need
+day 2 : power query editor
+steps: importing data to power bi and then transform the data to load
+	removing rows
+	transform- use first row as headers
+	filtering rows-removing empty rows/text filters(does not contain)
+	chaning decimal num into fixed decimal nums
+	removing columns
+	tranforming to unpivoted columns 
+	renaming the columns
+	apply the data to power bi and you can go back to the previous data before transformed by Transform data 	
+Note:u cannot change the column to date if it is text like(Jan,Feb...) to date 
+	1.Cannot change to Date:
+	The Attribute column that contains text values like "Jan", "Feb", "Mar", etc.
+	Power BI can't convert these text month names directly to a full date (it doesn’t know the year or day).
+	That’s why changing the data type to Date fails or results in errors.	
+
+	2.Can change to Date
+	The Attribute column already contains complete date values like 1/1/2022, 2/1/2022, etc.
+	These can be directly recognized and converted to the Date data type in Power BI.
+	
+Day 3: Joins and Relationships
+Joins: used before loading the data in power bi,you join two tables to merge them into one.
+	types: inner join,right outer , left outer,full and anti joins
+Relationships: Used after loading the data into Power BI.Connects separate tables based on key columns
+		Allows you to build interactive reports with visuals from multiple tables
+	types: one-to-many, many-to-many
+Steps: Loading the data first(in this not transforming the data)
+	forrelationships go to the model view in left bar
+	power bi automatically cretaes relationships
+	double click on the relationship to view the relationship tables
+	by deleting the relationships un can also build a relationship 
+	if the two tables doesnt have any relationships u can also create a new measure to make a relationship
+	
+Day 4: DAX(Data Analysis Expressions) is a formula lanuagage used in power bi to create custom calculations on your data.
+	COUNT
+	SUM
+	SUMx
+	IF
+new columns generating
+creting new measure
+
+Differnce between SUM and SUMx
+SUM= it just adds up a single column (eg:Total Units = SUM(Sales[Units Sold]).Use this when u just want to total a column.
+SUMx= row-by-row evaluation
+	It goes row by row, evaluates an expression, and then adds those results.
+	eg: Total Sales = SUMX(Sales, Sales[Units Sold] * Sales[Price])
+Aggregator:SUM,COUNT,AVERAGE,MIN,MAX
+	aggregator=performs single operation on whole column at once.Think like(give me the total of this column -no thinking , no qns)
+		SUM(Sales[Units Sold])
+		Power Bi goes to the column Units Sold and just add everything at that column
+Iterator: SUMx,AVERAGEx,COUNTx.....
+	iterator=goes through each row,evaluates an expression and performs an aggregation.
+	SUMX(Sales, Sales[Units Sold] * Sales[Price])
+	goes row by row, Calculates Units Sold * Price for that row and then sums up the result.
+
